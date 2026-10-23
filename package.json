@@ -1,0 +1,10 @@
+{
+  "name": "product-blueprint",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "check:prompts": "node scripts/check-prompts.mjs",
+    "score:golden": "node scripts/score-golden-set.mjs"
+  }
+}
