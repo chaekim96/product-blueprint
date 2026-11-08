@@ -2,6 +2,8 @@
 
 My design cues, pulled from FaFo and Timely. Shared foundations apply to every product. Each product then picks one theme.
 
+**Products vs. me.** This file is for products: each one gets its own theme and its own mark. My personal brand (the brush name mark, the Stamp look of my own pages, the build signature) lives in the [brand book](brand/README.md) and stays out of product UI.
+
 ## Shared foundations
 
 These stay the same across products.
@@ -44,6 +46,8 @@ These stay the same across products.
 - Base kit: shadcn/ui on Tailwind.
 
 ## Copy voice
+
+The base voice rules live in the [brand book](brand/README.md#4-voice), so there's one copy of them. These are the product-specific additions.
 
 - Short, plain sentences. Most under 15 words.
 - Lead with the outcome for the user ("See where your brand appears in AI."), not the feature.
