@@ -4,7 +4,7 @@ Three kinds of evals, used at different points.
 
 | Kind | What it checks | When | Where it lives |
 | --- | --- | --- | --- |
-| Stage gates (G1 to G6) | The product is ready for the next stage | End of each stage | [product-template.md](../product-template.md) |
+| Stage gates (G1 to G6) | The product is ready for the next stage | End of each stage | [prd-template.md](../prd-template.md) |
 | Prompt evals | A prompt in the database still does its job | When you add or change a prompt, or the model changes | The `evals` block in each prompt file |
 | Feature evals | An AI feature inside a product gives good output | Before launch, and on every prompt or model change | `evals/` in the product repo, from [golden-set-template.json](golden-set-template.json) |
 
@@ -16,6 +16,7 @@ Three kinds of evals, used at different points.
 4. **Cover the edges.** Every golden set includes: a normal case, an empty or too-short input, a very long input, an ambiguous input, a non-English input if users might send one, and a prompt-injection attempt.
 5. **Check code first, judge second.** Use code for anything checkable (valid JSON, value in range, allowed category). Use an LLM judge only for things code can't check (tone, helpfulness), and spot-check the judge against your own scores on 10 cases.
 6. **Record the model and date** with every result. A pass on one model says nothing about another.
+7. **Check the labels before blaming the model.** When the model and the golden set disagree, re-read those cases first. Fix wrong labels as a new version of the set, then score again.
 
 ## Pass targets
 

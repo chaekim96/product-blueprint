@@ -1,0 +1,67 @@
+# Build marks
+
+Every build gets one mark: a color seal with a small drawing of what the build does. The marks are a family, so a new one follows these rules exactly. Why each rule exists is on the portfolio's `/projects/build-marks` page.
+
+## Rules
+
+1. **Tile:** `viewBox="0 0 64 64"`, a `64 × 64` square with `rx="14"`.
+2. **Color:** one accent per build that no other build uses, from the Electric palette (full-saturation, like phone system colors). The tile is a vertical gradient with three stops: a lighter top, the accent in the middle, and a deeper bottom. That's the "lit" part.
+3. **Drawing:** a pictogram of what the build does. Tally is four strokes and a slash. Token-Fuel is a fuel gauge at 67%. Never letters: they don't survive 16px, and 16px is where most people meet a mark.
+4. **Ink or white:** draw in ink `#111110` or white `#f8f8f6`, whichever has more contrast with the tile. An ink drawing keeps at least **3:1** against the tile.
+5. **The spark:** the one detail that carries the idea can turn white. A white detail keeps at least **1.8:1** against the tile. If the tile is too pale, deepen it until it does.
+6. **Multicolor builds** (Palette Generator, Anatomy of a Website, Arcade) keep a dark tile and color their parts from the palette.
+7. **Judge at 16px in a tab bar,** next to the neighbors, not at the size of the drawing sheet.
+8. **Other companies' brands:** a build named after another company avoids its logo and colors.
+9. **Who gets a mark:** builds do. Employers, client work, and products with their own brand don't.
+
+## Checking a mark
+
+```
+npm run check:mark -- path/to/new-mark.svg ../chaekim-portfolio/assets/img/brand
+```
+
+`scripts/check-mark.mjs` checks rules 1, 2, 4 and 5 automatically:
+
+| Check | Fails when | Warns when |
+| --- | --- | --- |
+| Tile shape | Not 64 × 64 with a 14 corner | |
+| Ink drawing | Below 3:1 on the tile's middle stop | |
+| White detail | Below 1.8:1 on the tile's middle stop | |
+| Accent | The same color as another build (difference under 3) | Close to another build (difference under 15): compare at 16px |
+
+Rules 3, 6, 7, 8 and 9 need eyes. Put the new mark next to its neighbors at 16px before committing it.
+
+**What it found in the current marks (2026-11-08):** 19 of 20 pass.
+- **Parallel Prospect Brief fails rule 5:** its white page on amber `#f7b200` is 1.74:1, just under 1.8:1. Either deepen the tile slightly or accept it as an exception and say so here.
+- **AI Visibility Checker and task-progress** are the closest pair (violet `#7c5cff` and indigo `#3d5afe`). They pass, but compare them side by side at 16px.
+
+## Accents in use
+
+Pick a new accent that isn't close to any of these. The checker tells you the nearest one.
+
+| Build | Accent | Build | Accent |
+| --- | --- | --- | --- |
+| AI Visibility Checker | `#7c5cff` | Product Blueprint | `#ac8e68` |
+| Code Improver | `#99cd0b` | Review Labeler | `#b03a64` |
+| Custom LLM | `#d62fd0` | SmartModel | `#32ade6` |
+| Networking Tracker | `#00c7be` | Spotify Review Triage | `#ff6a00` |
+| Pac-Man DQN | `#b5ad00` | Tally | `#ff3b30` |
+| Parallel Prospect Brief | `#f7b200` | task-progress | `#3d5afe` |
+| Personal Wiki | `#bf5af2` | Timely | `#6f9a77` |
+| Token-Fuel | `#30d158` | TypeRace | `#0a84ff` |
+| VoicePrompter | `#ff2d92` | Arcade, Palette, Anatomy | dark tiles |
+
+## Adding a mark to a new build
+
+1. Sketch what the build does as one pictogram. Test the idea at 16px first.
+2. Pick an accent from the open space in the table above.
+3. Write `assets/img/brand/<slug>.svg` in the portfolio, copying an existing mark's structure.
+4. Run `npm run check:mark` and fix anything that fails.
+5. Render the share card and touch icon with `build-brand-cards.py`.
+6. Add the accent to the table above.
+
+## Changelog
+
+| Date | Change |
+| --- | --- |
+| 2026-11-08 | First version: the rules from the build-marks case study, the accent table, and the checker |

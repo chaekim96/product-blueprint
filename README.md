@@ -1,25 +1,31 @@
 # Product Blueprint
 
-How I build products, from idea to launch. Five parts:
+How I build products, from idea to launch, and how they show up as mine. Eight parts:
 
 | Part | File | Use it for |
 | --- | --- | --- |
 | Method | this file | The build loop and the eval gate at each stage |
 | Design system | [design-system.md](design-system.md) | Visual cues, tokens, motion and copy voice |
-| Product template | [product-template.md](product-template.md) | Copy once per product and fill in as you go |
+| PRD template | [prd-template.md](prd-template.md) | Copy once per product and fill in as you go |
 | Prompt database | [prompts/](prompts/README.md) | Tested prompts for every stage, each with its own evals |
 | Evals | [evals/](evals/README.md) | Rubrics, golden sets and how to score |
+| Brand | [brand/](brand/README.md) | My name mark, the Stamp look, the build signature, voice, and the [build-mark rules](brand/marks.md) |
+| Playbooks | [playbooks/](playbooks/README.md) | Step-by-step runs for repeated jobs: shipping to the portfolio, fixing a launch blocker |
+| Lessons | [lessons.md](lessons.md) | What past builds taught me, and where each lesson is now enforced |
 
-Two scripts keep it honest:
+Three scripts keep it honest:
 
 - `npm run check:prompts` checks every prompt is complete, versioned and has evals.
 - `npm run score:golden -- <golden-set.json> <outputs.json>` scores an AI feature's outputs against its golden set.
+- `npm run check:mark -- <mark.svg> <brand dir>` checks a build mark against the [mark rules](brand/marks.md).
+
+`npm test` runs the scripts' own tests.
 
 ## Using it in a product repo
 
 This repo holds the method. Each product repo holds only its own copy of the work:
 
-- `docs/product-brief.md`, copied from [product-template.md](product-template.md) and filled in.
+- `docs/product-brief.md`, copied from [prd-template.md](prd-template.md) and filled in.
 - `evals/`, with a golden set per AI feature (from [the template](evals/golden-set-template.json)) and a `results.md` scoring log.
 
 Score a product's evals from here: `npm run score:golden -- ../my-product/evals/feature.json ../my-product/evals/outputs.json`.
@@ -28,7 +34,7 @@ Worked example: Timely, in the Google-AI-Studio repo (`docs/product-brief.md` an
 
 ## The build loop
 
-Six stages. Each ends with a gate: a short eval you must pass before moving on. If a gate fails, fix it in the same stage instead of carrying the problem forward.
+Six stages, plus an optional seventh to show the work. Each of the six ends with a gate: a short eval you must pass before moving on. If a gate fails, fix it in the same stage instead of carrying the problem forward.
 
 | # | Stage | Output | Gate (pass to move on) |
 | --- | --- | --- | --- |
@@ -38,8 +44,9 @@ Six stages. Each ends with a gate: a short eval you must pass before moving on. 
 | 4 | Build | Working app on Lovable or AI Studio | **G4 Build:** core flow works end to end on mobile and desktop, no console errors, no secrets in the client |
 | 5 | Evaluate | Eval results for AI features, usability notes | **G5 Quality:** AI features hit their pass-rate target on the golden set, 3 users finish the core task unaided |
 | 6 | Ship | Live URL, metadata, analytics, launch post | **G6 Launch:** launch checklist complete, baseline metric recorded on day 1 |
+| 7 | Show it | Portfolio case page, build mark, share card, README row | Follow [ship-to-portfolio](playbooks/ship-to-portfolio.md). Not a gate: a build can ship without it |
 
-After launch, loop back to Discover with what you learned. Keep each loop small: one problem, one metric, one or two weeks.
+After launch, loop back to Discover with what you learned, and add anything worth keeping to [lessons.md](lessons.md). Keep each loop small: one problem, one metric, one or two weeks.
 
 ## How I work (the method in short)
 
