@@ -12,7 +12,7 @@ Things I learned the hard way on real builds. Each one names where it came from 
 | **Screenshot a production build.** StrictMode runs effects twice in dev, which can save an empty list over seeded data. | Timely screenshots | [ship-to-portfolio](playbooks/ship-to-portfolio.md) step 2 |
 | **Test on the runtime you deploy to.** Dev servers hide differences in bundling, env vars and function routing. | Timely | [launch-fix](playbooks/launch-fix.md) step 4 |
 | **One name everywhere.** Title, meta, OG, canonical URL and README match. | Timely, FaFo | G6 |
-| **Make a written rule checkable.** A brand rule nobody measures drifts. The mark checker found a mark under its own 1.8:1 rule. | Build marks | `npm run check:mark` |
+| **Make a written rule checkable.** A brand rule nobody measures drifts. Three marks drifted off the gradient recipe before a checker existed. | Build marks | `check-mark-colors.py` (portfolio), `npm run check:mark` |
 
 ## Adding a lesson
 

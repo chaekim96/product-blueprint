@@ -7,6 +7,7 @@
     "check:prompts": "node scripts/check-prompts.mjs",
     "score:golden": "node scripts/score-golden-set.mjs",
     "check:mark": "node scripts/check-mark.mjs",
-    "test": "node --test scripts/*.test.mjs"
+    "test": "node --test scripts/*.test.mjs",
+    "check:readme": "node scripts/check-readme.mjs"
   }
 }

@@ -8,7 +8,7 @@ Who I am on everything I make: the name mark, the colors and type of my own page
 | --- | --- |
 | Colors, type, radius, motion | `assets/css/v-stamp.css` |
 | Name mark (김채운) | `scripts/stamp_shared.py` (`seal()`, `INK_DEFS`) |
-| Build marks | `assets/img/brand/<slug>.svg` |
+| Build marks | `assets/img/brand/<slug>.svg`, checked by `scripts/check-mark-colors.py` (recipe in `scripts/mark_art.py`) |
 | Share cards and touch icons | `scripts/build-brand-cards.py` |
 | Why each choice was made | `/projects/personal-brand`, `/projects/build-marks`, `/projects/decisions` |
 

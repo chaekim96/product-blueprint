@@ -1,0 +1,16 @@
+{
+  "name": "chaekim",
+  "owner": {
+    "name": "Chae Kim"
+  },
+  "metadata": {
+    "description": "Chae Kim's personal plugins."
+  },
+  "plugins": [
+    {
+      "name": "blueprint",
+      "source": "./",
+      "description": "The product blueprint as commands: PRD, gates, launch check, README and mark checks, portfolio shipping, and a cross-repo audit."
+    }
+  ]
+}
