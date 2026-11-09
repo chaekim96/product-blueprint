@@ -1,6 +1,6 @@
 # Product Blueprint
 
-How I build products, from idea to launch, and how they show up as mine. Eight parts:
+How I build products, from idea to launch, and how they show up as mine. Eight parts, plus a [Claude Code plugin](#use-it-as-a-claude-code-plugin) that runs them:
 
 | Part | File | Use it for |
 | --- | --- | --- |
@@ -9,15 +9,43 @@ How I build products, from idea to launch, and how they show up as mine. Eight p
 | PRD template | [prd-template.md](prd-template.md) | Copy once per product and fill in as you go |
 | Prompt database | [prompts/](prompts/README.md) | Tested prompts for every stage, each with its own evals |
 | Evals | [evals/](evals/README.md) | Rubrics, golden sets and how to score |
-| Brand | [brand/](brand/README.md) | My name mark, the Stamp look, the build signature, voice, and the [build-mark rules](brand/marks.md) |
+| Brand | [brand/](brand/README.md) | My name mark, the Stamp look, the build signature, voice, the [build-mark rules](brand/marks.md) and the [README pattern](brand/readme.md) |
 | Playbooks | [playbooks/](playbooks/README.md) | Step-by-step runs for repeated jobs: shipping to the portfolio, fixing a launch blocker |
 | Lessons | [lessons.md](lessons.md) | What past builds taught me, and where each lesson is now enforced |
 
-Three scripts keep it honest:
+## Use it as a Claude Code plugin
+
+This repo is also a plugin, so every product repo gets the same commands:
+
+```
+/plugin install blueprint --marketplace chaekim96/product-blueprint
+```
+
+(On older Claude Code: `/plugin marketplace add chaekim96/product-blueprint`, then `/plugin install blueprint@chaekim`.)
+
+| Command | What it does | Uses |
+| --- | --- | --- |
+| `/blueprint:brief` | Starts or updates `docs/product-brief.md` from the PRD template, filling what the repo already shows | prd-template.md, define prompts |
+| `/blueprint:gate G4` | Scores one gate with evidence and writes the result into the PRD | the build loop, design rubric, golden sets |
+| `/blueprint:launch-check` | Finds launch blockers (keys in the browser, injection, mixed names, no OG, no analytics, unrun evals). `--fix` walks each through the launch-fix playbook | playbooks/launch-fix.md |
+| `/blueprint:readme` | Brings a README to the house pattern and checks it | brand/readme.md, check-readme.mjs |
+| `/blueprint:mark` | Designs or checks a build mark, including the 16px look | brand/marks.md, check-mark.mjs |
+| `/blueprint:copy-review` | Scores copy against the voice rules, with before and after fixes | eval-copy-review |
+| `/blueprint:prompt <id>` | Finds and runs a prompt from the database, then checks its evals | prompts/ |
+| `/blueprint:ship-portfolio` | Runs the ship-to-portfolio playbook end to end (only when you call it) | playbooks/ship-to-portfolio.md |
+| `/blueprint:lesson` | Adds a lesson and changes the gate, prompt or playbook that enforces it | lessons.md |
+| `/blueprint:audit` | Checks every build for consistency and writes a fix list | all of the above |
+
+The commands read this repo's files at run time, so editing a template or rule here changes what they do. Bump `version` in `.claude-plugin/plugin.json` when you change a skill, then `/plugin update blueprint`.
+
+## Scripts
+
+Four scripts keep it honest:
 
 - `npm run check:prompts` checks every prompt is complete, versioned and has evals.
 - `npm run score:golden -- <golden-set.json> <outputs.json>` scores an AI feature's outputs against its golden set.
 - `npm run check:mark -- <mark.svg> <brand dir>` checks a build mark against the [mark rules](brand/marks.md).
+- `npm run check:readme -- <repo dirs...>` checks READMEs against the [README pattern](brand/readme.md).
 
 `npm test` runs the scripts' own tests.
 
