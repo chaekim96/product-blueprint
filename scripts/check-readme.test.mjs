@@ -23,7 +23,7 @@ X helps you do the thing.
 
 ---
 
-<p align="center"><a href="https://chaekim.vercel.app"><img src="brand/readme/seal.svg" width="10" height="10" alt=""> <sub>A Chae Kim build</sub></a></p>
+<p align="center"><a href="https://chaekim.vercel.app"><img src="brand/readme/seal.svg" width="10" height="10" alt=""> <sub>a Chae Kim build</sub></a></p>
 `;
 
 test("a README in the house pattern passes clean", () => {
@@ -45,13 +45,13 @@ test("missing image files fail", () => {
   assert.match(r.errors.join(), /image missing: docs\/shot\.png/);
 });
 
-test("em dashes, hype words, a second live line and lowercase signature warn", () => {
-  const text = good.replace("X helps you do the thing.", "X is seamless — really.\n\n**Live:** https://x.vercel.app").replace("A Chae Kim build", "a Chae Kim build");
+test("em dashes, hype words, a second live line and capitalized signature warn", () => {
+  const text = good.replace("X helps you do the thing.", "X is seamless — really.\n\n**Live:** https://x.vercel.app").replace("a Chae Kim build", "A Chae Kim build");
   const w = checkReadme(text, { hasPrd: true }).warnings.join("\n");
   assert.match(w, /1 em dash/);
   assert.match(w, /hype words: seamless/);
   assert.match(w, /both 'Try it live'/);
-  assert.match(w, /capital A/);
+  assert.match(w, /lowercase/);
 });
 
 test("no PRD warns", () => {

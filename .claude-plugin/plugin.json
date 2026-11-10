@@ -1,6 +1,6 @@
 {
   "name": "blueprint",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Chae Kim's product blueprint as commands: write the PRD, run stage gates, check a launch, keep READMEs and marks on brand, ship to the portfolio, and audit every build for consistency.",
   "author": {
     "name": "Chae Kim"

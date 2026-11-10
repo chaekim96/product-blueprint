@@ -8,6 +8,10 @@
     "score:golden": "node scripts/score-golden-set.mjs",
     "check:mark": "node scripts/check-mark.mjs",
     "test": "node --test scripts/*.test.mjs",
-    "check:readme": "node scripts/check-readme.mjs"
+    "check:readme": "node scripts/check-readme.mjs",
+    "render:header": "node scripts/render-readme-header.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/poppins": "5.1.0"
   }
 }
