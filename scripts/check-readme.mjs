@@ -36,7 +36,7 @@ export function checkReadme(text, { exists = () => true, hasPrd = false } = {}) 
 
   const tail = lines.slice(-6).join("\n");
   if (!/seal\.svg/.test(tail) || !/chaekim\.vercel\.app/.test(tail)) errors.push("footer: no build signature at the end");
-  else if (!/A Chae Kim build/.test(tail)) warnings.push("footer: write 'A Chae Kim build' (capital A), as on the share cards");
+  else if (!/<sub>a Chae Kim build<\/sub>/.test(tail)) warnings.push("footer: write 'a Chae Kim build' (lowercase), as in the README pattern");
 
   if (!/^##\s+(known issues|known limitations|limitations|roadmap|status|next|product milestones|next steps)/im.test(text)) warnings.push("status: no Known issues / Roadmap / Limitations section");
 

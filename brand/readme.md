@@ -23,12 +23,12 @@ Every build's README follows the same shape, so a visitor knows where to look on
 5. **What it does / How it works.** The core flow in a few bullets or steps. A GIF or a numbered walkthrough if the flow has more than one screen.
 6. **Run it.** Exact commands, copy-pasteable, in order. Say which keys or accounts are needed.
 7. **Status.** `## Known issues` or `## Roadmap` (or both). Honest: what's not done, what hasn't been tested.
-8. **Footer.** The build signature, exactly:
+8. **Footer.** The build signature, exactly. In READMEs it's lowercase, "a Chae Kim build", as a small sign-off. Share cards keep the capital A.
 
    ```html
    ---
 
-   <p align="center"><a href="https://chaekim.vercel.app"><img src="brand/readme/seal.svg" width="10" height="10" alt=""> <sub>A Chae Kim build</sub></a></p>
+   <p align="center"><a href="https://chaekim.vercel.app"><img src="brand/readme/seal.svg" width="10" height="10" alt=""> <sub>a Chae Kim build</sub></a></p>
    ```
 
 ## Rules

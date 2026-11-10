@@ -21,7 +21,7 @@ Who I am on everything I make: the name mark, the colors and type of my own page
 
 ## 2. Signing a build
 
-Products carry their own mark ([marks.md](marks.md)). The only sign that a product is mine is a small **seal-red square** (`#c63d2f`) beside the words **"A Chae Kim build"**, as on every share card. Never the brush name.
+Products carry their own mark ([marks.md](marks.md)). The only sign that a product is mine is a small **seal-red square** (`#c63d2f`) beside the words **"A Chae Kim build"**, as on every share card. In README footers it's lowercase, "a Chae Kim build" ([README pattern](readme.md)). Never the brush name.
 
 ## 3. My pages: the Stamp look
 
