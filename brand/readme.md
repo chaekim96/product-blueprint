@@ -15,7 +15,7 @@ Every build's README follows the same shape, so a visitor knows where to look on
    </a>
    ```
 
-   The images come from the portfolio's `scripts/build-brand.py`. The alt text is the build's name and its one-line outcome, the same words as the case page.
+   Render the images with `npm run render:header -- <mark.svg> <Name> "<Outcome.>" PRODUCT <repo>/brand/readme` (label is PRODUCT, TOOL or STUDY). Copy `seal.svg` from any build that has one. The alt text is the build's name and its one-line outcome, the same words as the case page.
 
 2. **Try it.** `**[Try it live →](https://LIVE-URL)**` on its own line. One live link only: no second "Live:" line. Builds without a web app (a Claude Code add-on, a CLI, a notebook) put **Install** or **Run it** here instead.
 3. **Pitch.** One short paragraph: what the user gets, then how. Plain words.
