@@ -19,3 +19,4 @@ Things I learned the hard way on real builds. Each one names where it came from 
 1. Add a row: the habit in one bold line, then why.
 2. Name the build it came from.
 3. Change a gate, prompt or playbook so the next build can't skip it. If nothing enforces it yet, write "not yet" and fix that next.
+4. Add it to the portfolio's [Learnings page](https://chaekim.vercel.app/projects/learnings) too: `scripts/build-learnings.py` in chaekim-portfolio. The site can't read this repo, so both copies are updated by hand.
