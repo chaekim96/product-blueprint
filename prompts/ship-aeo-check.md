@@ -12,7 +12,7 @@ inputs: {{product}}, {{category}}, {{facts}}
 
 ## When to use
 
-Two to four weeks after launch, and on every loop. A light version of the Profound Test 5 accuracy audit (the test plans live in the [geo-readiness-research](https://github.com/chaekim96/geo-readiness-research/blob/main/profound-test-plans/test-plans.md) repo).
+Two to four weeks after launch, and on every loop. A light version of the Profound Test 5 accuracy audit: check what AI engines say about the product against a list of known facts.
 
 ## Prompt
 
